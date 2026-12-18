@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Declaration Builder | TRACED</title>
+<meta name="description" content="TRACED: A Framework for Critical Thinking and Responsible AI Use, by Dr. Shelli Wynants.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/examples.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html"><span class="brand-word">TRACED</span><span class="brand-tag">Critical Thinking and Responsible AI Use</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-main">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="see-it-in-action.html">See It in Action</a></li>
+        <li><a href="declaration-builder.html" aria-current="page">Declaration Builder</a></li>
+        <li><a href="for-faculty.html">For Faculty</a></li>
+      </ul>
+    </nav>
+  </div>
+  <nav class="wrap" aria-label="TRACED stages"><ol class="nav-stages"><li><a href="think-first.html" class="nav-letter" title="Think First"><span aria-hidden="true">T</span><span class="sr-only">Think First</span></a></li><li><a href="rigorous-dialogue.html" class="nav-letter" title="Rigorous Dialogue"><span aria-hidden="true">R</span><span class="sr-only">Rigorous Dialogue</span></a></li><li><a href="analyze-the-gap.html" class="nav-letter" title="Analyze the Gap"><span aria-hidden="true">A</span><span class="sr-only">Analyze the Gap</span></a></li><li><a href="choose-with-judgment.html" class="nav-letter" title="Choose with Judgment"><span aria-hidden="true">C</span><span class="sr-only">Choose with Judgment</span></a></li><li><a href="evidence-your-reasoning.html" class="nav-letter" title="Evidence Your Reasoning"><span aria-hidden="true">E</span><span class="sr-only">Evidence Your Reasoning</span></a></li><li><a href="declare-and-own.html" class="nav-letter" title="Declare and Own"><span aria-hidden="true">D</span><span class="sr-only">Declare and Own</span></a></li></ol></nav>
+</header>
+<main id="main" class="wrap">
+
+<h1>Declaration Builder</h1>
+<p class="lede">Answer the questions. The builder writes a declaration that you can copy into your assignment. Your instructor decides which stages to include. To see finished examples, go to the <a href="declare-and-own.html#samples">sample declarations</a>.</p>
+<p class="privacy">Nothing you type is saved or sent anywhere. It stays in this browser tab and disappears when you close it.</p>
+
+<form id="decl-form" class="builder" novalidate>
+  <fieldset>
+    <legend>1. Which stages does your instructor ask for?</legend>
+    <p class="hint">Check your assignment instructions. Declare and Own is always included.</p>
+    <div class="stage-boxes"><label class="choice choice-inline"><input type="checkbox" name="stages" value="T" checked> <span><span class="q-letter">T</span> Think First</span></label><label class="choice choice-inline"><input type="checkbox" name="stages" value="R" checked> <span><span class="q-letter">R</span> Rigorous Dialogue</span></label><label class="choice choice-inline"><input type="checkbox" name="stages" value="A" checked> <span><span class="q-letter">A</span> Analyze the Gap</span></label><label class="choice choice-inline"><input type="checkbox" name="stages" value="C" checked> <span><span class="q-letter">C</span> Choose with Judgment</span></label><label class="choice choice-inline"><input type="checkbox" name="stages" value="E" checked> <span><span class="q-letter">E</span> Evidence Your Reasoning</span></label></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Did you use AI for this assignment?</legend>
+    <label class="choice"><input type="radio" name="used" value="yes" checked> <span>Yes</span></label>
+    <label class="choice"><input type="radio" name="used" value="no"> <span>No</span></label>
+  </fieldset>
+
+  <div id="no-ai" hidden>
+    <label for="why-not">Why did you choose not to use AI?</label>
+    <textarea id="why-not" rows="3"></textarea>
+  </div>
+
+  <div id="yes-ai">
+    <label for="tools">Which AI tool or tools did you use, and for what?</label>
+    <input id="tools" type="text" autocomplete="off">
+    <div class="q" data-stage="T"><label for="q-t"><span class="q-letter">T</span> What did you think or write before you used AI?</label><textarea id="q-t" rows="3"></textarea></div><div class="q" data-stage="R"><label for="q-r"><span class="q-letter">R</span> How did you challenge or question the AI?</label><textarea id="q-r" rows="3"></textarea></div><div class="q" data-stage="A"><label for="q-a"><span class="q-letter">A</span> What was the most important difference between your thinking and the AI’s response?</label><textarea id="q-a" rows="3"></textarea></div><div class="q" data-stage="C"><label for="q-c"><span class="q-letter">C</span> What did you keep, revise, or reject, and why?</label><textarea id="q-c" rows="3"></textarea></div><div class="q" data-stage="E"><label for="q-e"><span class="q-letter">E</span> Which factual claims from AI did you check, and against which sources?</label><textarea id="q-e" rows="3"></textarea></div>
+  </div>
+
+  <div class="own">
+    <label class="choice"><input type="checkbox" id="own"> <span><span class="q-letter">D</span> I take full ownership of this work. I can explain and defend every part of it.</span></label>
+  </div>
+
+  <p id="form-error" class="form-error" role="alert"></p>
+  <button type="submit" class="btn">Build my declaration</button>
+</form>
+
+<section id="result" class="result" hidden aria-labelledby="result-h">
+  <h2 id="result-h">Your declaration</h2>
+  <p>Read it. Edit it in the box if needed. Then copy it into your submission.</p>
+  <label for="output" class="sr-only">Your declaration</label>
+  <textarea id="output" rows="10"></textarea>
+  <button type="button" id="copy" class="btn">Copy to clipboard</button>
+  <p id="copy-status" class="copy-status" aria-live="polite"></p>
+</section>
+<script src="assets/builder.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Dr. Shelli Wynants | Version 1.1 | CC BY-SA 4.0. Text and framework licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a>. Site code under the MIT License.</p>
+    <p><a href="for-faculty.html#cite">How to cite TRACED</a> | <a href="assets/TRACED-v1.1.pdf">Download the framework (PDF)</a> | <a href="about-this-site.html">How AI was used to make this site</a></p>
+  </div>
+</footer>
+</body>
+</html>
